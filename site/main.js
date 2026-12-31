@@ -73,6 +73,70 @@ function renderSocials(socials) {
     .join("\n");
 }
 
+// initHero() — cheap drifting-particles flourish on #hero-canvas.
+// Skips the loop entirely when the user prefers reduced motion.
+function initHero() {
+  const canvas = document.getElementById("hero-canvas");
+  if (!canvas) return;
+
+  const reduce =
+    typeof matchMedia === "function" &&
+    matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) return;
+
+  const ctx = canvas.getContext("2d");
+  const resize = () => {
+    canvas.width = canvas.offsetWidth || canvas.width;
+    canvas.height = canvas.offsetHeight || canvas.height;
+  };
+  resize();
+  if (typeof window !== "undefined") window.addEventListener("resize", resize);
+
+  const DOTS = 40;
+  const dots = Array.from({ length: DOTS }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    vx: (Math.random() - 0.5) * 0.4,
+    vy: (Math.random() - 0.5) * 0.4,
+  }));
+
+  const LINK_DIST = 110;
+
+  function frame() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    for (const d of dots) {
+      d.x += d.vx;
+      d.y += d.vy;
+      if (d.x < 0 || d.x > canvas.width) d.vx *= -1;
+      if (d.y < 0 || d.y > canvas.height) d.vy *= -1;
+      ctx.fillStyle = "rgba(63, 185, 80, 0.9)";
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, 1.6, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    ctx.strokeStyle = "rgba(63, 185, 80, 0.18)";
+    ctx.lineWidth = 1;
+    for (let i = 0; i < dots.length; i++) {
+      for (let j = i + 1; j < dots.length; j++) {
+        const dx = dots[i].x - dots[j].x;
+        const dy = dots[i].y - dots[j].y;
+        if (Math.hypot(dx, dy) < LINK_DIST) {
+          ctx.beginPath();
+          ctx.moveTo(dots[i].x, dots[i].y);
+          ctx.lineTo(dots[j].x, dots[j].y);
+          ctx.stroke();
+        }
+      }
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  requestAnimationFrame(frame);
+}
+
 // init() — DOM wiring. Guarded so Node test runs (no document) are fine.
 function init() {
   if (typeof document === "undefined") return;
@@ -87,6 +151,7 @@ function init() {
   if (grid) grid.innerHTML = renderGameCards(content.GAMES);
   const socials = byId("socials");
   if (socials) socials.innerHTML = renderSocials(content.SOCIALS);
+  initHero();
 }
 
 if (typeof document !== "undefined") {
