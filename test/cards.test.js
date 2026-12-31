@@ -62,6 +62,15 @@ const {
   assert.ok(html.includes("GitHub"), "complete entry still renders");
 }
 
+// 6. thumbnail present → <img> with an onerror fallback so a 404 never shows a broken image
+{
+  const card = renderGameCard({ title: "T", tech: ["js"], thumbnail: "img.png" });
+  assert.ok(card.includes("<img"), "thumbnail renders an <img>");
+  assert.ok(card.includes('src="img.png"'), "img src is the thumbnail path");
+  assert.ok(card.includes("onerror="), "img carries an onerror fallback");
+  assert.ok(!card.includes("undefined"), "no undefined leaks");
+}
+
 // escapeHtml: the five HTML-unsafe characters
 assert.equal(escapeHtml("&"), "&amp;");
 assert.equal(escapeHtml("<"), "&lt;");

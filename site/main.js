@@ -140,15 +140,20 @@ function initHero() {
 }
 
 // init() — DOM wiring. Guarded so Node test runs (no document) are fine.
+// The PROFILE/GAMES/SOCIALS guards make a hand-edited content.js that
+// dropped a section degrade to empty sections instead of blanking the
+// page with an uncaught error.
 function init() {
   if (typeof document === "undefined") return;
   const content = globalThis.CONTENT;
   if (!content) return;
 
   const byId = (id) => document.getElementById(id);
-  if (byId("profile-name")) byId("profile-name").textContent = content.PROFILE.name;
-  if (byId("profile-pitch")) byId("profile-pitch").textContent = content.PROFILE.pitch;
-  if (byId("profile-about")) byId("profile-about").textContent = content.PROFILE.about;
+  if (byId("profile-name") && content.PROFILE) {
+    byId("profile-name").textContent = content.PROFILE.name;
+    if (byId("profile-pitch")) byId("profile-pitch").textContent = content.PROFILE.pitch;
+    if (byId("profile-about")) byId("profile-about").textContent = content.PROFILE.about;
+  }
   const grid = byId("games-grid");
   if (grid) grid.innerHTML = renderGameCards(content.GAMES);
   const socials = byId("socials");
