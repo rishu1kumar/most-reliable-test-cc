@@ -68,5 +68,6 @@ assert.equal(escapeHtml("<"), "&lt;");
 assert.equal(escapeHtml(">"), "&gt;");
 assert.equal(escapeHtml('"'), "&quot;");
 assert.equal(escapeHtml("'"), "&#39;");
+assert.equal(escapeHtml('a&"<>b'), "a&amp;&quot;&lt;&gt;b");
 
 console.log("cards.test.js: all assertions passed");
