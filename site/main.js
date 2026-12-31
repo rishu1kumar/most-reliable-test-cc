@@ -159,4 +159,11 @@ if (typeof document !== "undefined") {
 }
 
 if (typeof module !== "undefined")
-  module.exports = { escapeHtml, renderGameCard, renderGameCards, renderSocials, init };
+  module.exports = {
+    escapeHtml,
+    renderGameCard,
+    renderGameCards,
+    renderSocials,
+    init,
+    initHero,
+  };
