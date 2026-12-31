@@ -32,9 +32,11 @@ function renderGameCard(game, index) {
       game.liveUrl
     )}" title="${escapeHtml(game.title)}" frameborder="0"></iframe>`;
   } else if (game.thumbnail) {
+    // onerror: a dead thumbnail URL swaps back to the generated
+    // placeholder so a broken <img> can never ship.
     preview = `<img class="game-thumb" src="${escapeHtml(
       game.thumbnail
-    )}" alt="${escapeHtml(game.title)}">`;
+    )}" alt="${escapeHtml(game.title)}" onerror="this.replaceWith(Object.assign(document.createElement('div'), { className: 'thumb-placeholder', textContent: this.closest('.game-card').querySelector('.card-title').textContent }))">`;
   } else {
     preview = `<div class="thumb-placeholder">${escapeHtml(game.title)}</div>`;
   }
