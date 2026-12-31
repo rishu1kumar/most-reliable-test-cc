@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio — JavaScript Game Developer</title>
+  <meta name="description" content="I build playable JavaScript games in the browser.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="site-nav">
+    <span class="wordmark">dev.name</span>
+    <div class="nav-links">
+      <a href="#games">Games</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+    <div class="hero-content">
+      <h1 id="profile-name">Your Name</h1>
+      <p id="profile-pitch">I build JavaScript games in the browser.</p>
+      <a class="cta" href="#games">See the games</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="games" class="section">
+      <h2>Games</h2>
+      <div id="games-grid" class="games-grid">
+        <!-- Cards rendered from content.js by main.js -->
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <h2>About</h2>
+      <p id="profile-about" class="about-text">
+        Second-year computer science student who ships playable things.
+      </p>
+      <div id="stack" class="chips">
+        <span class="chip">JavaScript</span>
+        <span class="chip">Canvas</span>
+        <span class="chip">WebGL</span>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="footer">
+    <h2>Get in touch</h2>
+    <nav id="socials" class="socials">
+      <!-- Links rendered from content.js by main.js -->
+    </nav>
+    <p class="footer-note">Built by hand. No frameworks, no build step.</p>
+  </footer>
+
+  <script src="content.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

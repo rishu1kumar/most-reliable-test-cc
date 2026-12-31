@@ -1,0 +1,231 @@
+/* Portfolio — dark, game-dev-coded. No external fonts or images. */
+
+:root {
+  --bg: #0a0e14;
+  --bg-raise: #121826;
+  --ink: #e6edf3;
+  --ink-dim: #8b98a9;
+  --accent: #3fb950;
+  --accent-glow: rgba(63, 185, 80, 0.35);
+  --line: #232d3d;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Nav ---------- */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.5rem;
+  background: rgba(10, 14, 20, 0.85);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+
+.wordmark {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  color: var(--ink-dim);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.nav-links a:hover { color: var(--ink); }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+
+#hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.55;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 2rem;
+  max-width: 40rem;
+}
+
+#profile-name {
+  margin: 0;
+  font-size: clamp(2.4rem, 7vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+#profile-pitch {
+  margin: 0.75rem 0 1.75rem;
+  color: var(--ink-dim);
+  font-size: 1.15rem;
+}
+
+.cta {
+  display: inline-block;
+  padding: 0.75rem 1.75rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #06120a;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 0 24px var(--accent-glow);
+  transition: transform 0.15s ease;
+}
+
+.cta:hover { transform: translateY(-2px); }
+
+/* ---------- Sections ---------- */
+.section {
+  padding: 4rem 1.5rem;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.section h2 {
+  font-size: 1.6rem;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.5rem;
+}
+
+/* ---------- Games grid ---------- */
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.game-card {
+  background: var(--bg-raise);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.15s ease;
+}
+
+.game-card:hover { border-color: var(--accent); }
+
+.game-frame,
+.game-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  display: block;
+  background: #000;
+}
+
+.thumb-placeholder {
+  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: var(--ink-dim);
+  background:
+    radial-gradient(circle at 30% 30%, var(--accent-glow), transparent 55%),
+    repeating-linear-gradient(45deg, #101728 0 12px, #0d1320 12px 24px);
+  padding: 1rem;
+  text-align: center;
+}
+
+.card-body { padding: 1rem 1.25rem 1.25rem; }
+
+.card-title { margin: 0 0 0.35rem; font-size: 1.1rem; }
+
+.card-desc {
+  margin: 0 0 0.85rem;
+  color: var(--ink-dim);
+  font-size: 0.92rem;
+}
+
+.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.75rem; }
+
+.chip {
+  font-size: 0.75rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--ink-dim);
+}
+
+.source-link {
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.source-link:hover { text-decoration: underline; }
+
+/* ---------- About ---------- */
+.about-text { color: var(--ink-dim); max-width: 46rem; }
+
+/* ---------- Footer ---------- */
+.footer {
+  border-top: 1px solid var(--line);
+  padding: 3rem 1.5rem 2rem;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.socials { display: flex; flex-wrap: wrap; gap: 1.25rem; margin: 1rem 0 2rem; }
+
+.social-link {
+  color: var(--ink);
+  text-decoration: none;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.5rem 1.1rem;
+  font-size: 0.9rem;
+}
+
+.social-link:hover { border-color: var(--accent); color: var(--accent); }
+
+.footer-note { color: var(--ink-dim); font-size: 0.85rem; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 480px) {
+  .games-grid { grid-template-columns: 1fr; }
+  .site-nav { flex-direction: column; align-items: flex-start; }
+}
