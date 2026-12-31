@@ -33,6 +33,11 @@ globalThis.CONTENT = {
         "No live URL yet — the card falls back to a generated thumbnail and a source link.",
       tech: ["Three.js", "WebGL"],
       repoUrl: "https://github.com/your-username/game-two-placeholder",
+      // OPTIONAL: a local/relative image path, e.g. "assets/game-two.png".
+      // When set and no liveUrl, the card shows this image; if it 404s,
+      // the card automatically falls back to the generated placeholder
+      // (onerror in main.js), so a broken thumbnail can never ship.
+      // thumbnail: "assets/game-two.png",
     },
     {
       title: "Game Three (placeholder)",
